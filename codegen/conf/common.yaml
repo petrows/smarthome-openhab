@@ -217,6 +217,17 @@ devices:
     groups:
       temperature:
         - sz_hz_temperature_sensor
+    channels:
+      # Backlight:
+      POWER:
+        id: sz_climate_bkl_sw
+        name: SZ Climate BKL
+      Dimmer:
+        id: sz_climate_bkl_dim
+        name: SZ Climate BKL dim
+      HSBColor:
+        id: sz_climate_bkl_color
+        name: SZ Climate BKL color
 
   - name: SZ Main
     id: sz_up_light
