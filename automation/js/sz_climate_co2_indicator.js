@@ -53,6 +53,22 @@ const hueForCo2 = (co2) => {
     return Math.round(HUE_GREEN + (HUE_RED - HUE_GREEN) * clamped);
 };
 
+/**
+ * CO₂ level of the sensor item, ppm, or null if there is no valid reading.
+ *
+ * The item is dimensionless and keeps its state as a plain fraction
+ * (0.001454 for 1454 ppm), so the value must be converted explicitly.
+ */
+const readCo2Ppm = (item) => {
+    // State with a unit: let the Quantity do the conversion
+    const ppm = item.quantityState?.toUnit('ppm');
+    if (ppm) return Math.round(ppm.float);
+
+    // Unit-less state: this is a fraction of one
+    const fraction = item.numericState;
+    return fraction === null ? null : Math.round(fraction * 1e6);
+};
+
 /** Sends a command to the item only if its state differs from the wanted one. */
 const sendIfChanged = (item, command) => {
     if (item.state === String(command)) return;
@@ -64,6 +80,7 @@ rules.JSRule({
     id: 'sz-co2-indicator',
     triggers: [triggers.ItemStateUpdateTrigger('sz_climate_co2')],
     execute: () => {
+        //
         const backlight = items.getItem('sz_climate_bkl_sw');
 
         if (isNight()) {
@@ -71,7 +88,7 @@ rules.JSRule({
             return;
         }
 
-        const co2 = items.getItem('sz_climate_co2').numericState;
+        const co2 = readCo2Ppm(items.getItem('sz_climate_co2'));
         if (co2 === null) {
             console.warn('SZ CO2 indicator: sensor value is not a number, ignored');
             return;
@@ -80,13 +97,14 @@ rules.JSRule({
         const color = items.getItem('sz_climate_bkl_color');
         const hue = hueForCo2(co2);
 
-        // Compare the hue only: the brightness is owned by the dimmer item
+        // Compare the hue only. The brightness goes along with the color
+        // command: the dimmer item state is rescaled by the channel (min=1),
+        // so it never matches the wanted value and must not be compared.
         if (Math.round(parseFloat(color.state)) !== hue) {
             console.info(`SZ CO2 indicator: ${co2} ppm, hue ${hue}`);
             color.sendCommand(`${hue},100,${DAY_BRIGHTNESS}`);
         }
 
-        sendIfChanged(items.getItem('sz_climate_bkl_dim'), DAY_BRIGHTNESS);
         sendIfChanged(backlight, 'ON');
     },
 });
