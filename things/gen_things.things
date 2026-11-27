@@ -601,21 +601,21 @@ Thing mqtt:topic:openhab:main_power "Main power" (mqtt:broker:openhab) {
 		Type number : link [stateTopic="z2m-common/main_power", transformationPattern="REGEX:(.*\"linkquality\".*)∩JSONPATH:$.linkquality"]
 		Type switch : ota [stateTopic="z2m-common/main_power", transformationPattern="REGEX:(.*\"update_available\".*)∩JSONPATH:$.update_available", on="true", off="false"]
 }
-// GDA-015 Bambu P2S (galoped_65AA60)
+// GDA-015 Bambu P2S (galoped_gda_015)
 // Petro.ws Galoped analog display (3D+TP) / https://github.com/petrows/smarthome-galoped-dekad/blob/master/doc/device-3dp.md
-Thing mqtt:topic:openhab:galoped_65AA60 "GDA-015 Bambu P2S" (mqtt:broker:openhab) {
+Thing mqtt:topic:openhab:galoped_gda_015 "GDA-015 Bambu P2S" (mqtt:broker:openhab) {
 	Channels:
-		Type number : rssi [stateTopic="tele/galoped_65AA60/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
-		Type string : bssid [stateTopic="tele/galoped_65AA60/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
-		Type number : la [stateTopic="tele/galoped_65AA60/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
-		Type datetime : activity [stateTopic="tele/galoped_65AA60/STATE", transformationPattern="JS:codegen-activity.js"]
-		Type switch : power [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"POWER\".*)∩JSONPATH:$.POWER", commandTopic="cmnd/galoped_65AA60/POWER", on="ON", off="OFF"]
-		Type dimmer : dimmer [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"Dimmer\".*)∩JSONPATH:$.Dimmer", commandTopic="cmnd/galoped_65AA60/Dimmer", min="1", max="100"]
-		Type dimmer : white [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"White\".*)∩JSONPATH:$.White", commandTopic="cmnd/galoped_65AA60/White", min="1", max="100"]
-		Type dimmer : ct [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"CT\".*)∩JSONPATH:$.CT", commandTopic="cmnd/galoped_65AA60/CT", min="150", max="500"]
-		Type color : hsbcolor [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"HSBColor\".*)∩JSONPATH:$.HSBColor", commandTopic="cmnd/galoped_65AA60/HSBColor"]
-		Type number : galopedset1 [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"GalopedSet1\".*)∩JSONPATH:$.GalopedSet1", commandTopic="cmnd/galoped_65AA60/GalopedSet1", unit="C°"]
-		Type number : galopedset2 [stateTopic="stat/galoped_65AA60/RESULT", transformationPattern="REGEX:(.*\"GalopedSet2\".*)∩JSONPATH:$.GalopedSet2", commandTopic="cmnd/galoped_65AA60/GalopedSet2", unit="%"]
+		Type number : rssi [stateTopic="tele/galoped_gda_015/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+		Type string : bssid [stateTopic="tele/galoped_gda_015/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
+		Type number : la [stateTopic="tele/galoped_gda_015/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+		Type datetime : activity [stateTopic="tele/galoped_gda_015/STATE", transformationPattern="JS:codegen-activity.js"]
+		Type switch : power [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"POWER\".*)∩JSONPATH:$.POWER", commandTopic="cmnd/galoped_gda_015/POWER", on="ON", off="OFF"]
+		Type dimmer : dimmer [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"Dimmer\".*)∩JSONPATH:$.Dimmer", commandTopic="cmnd/galoped_gda_015/Dimmer", min="1", max="100"]
+		Type dimmer : white [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"White\".*)∩JSONPATH:$.White", commandTopic="cmnd/galoped_gda_015/White", min="1", max="100"]
+		Type dimmer : ct [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"CT\".*)∩JSONPATH:$.CT", commandTopic="cmnd/galoped_gda_015/CT", min="150", max="500"]
+		Type color : hsbcolor [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"HSBColor\".*)∩JSONPATH:$.HSBColor", commandTopic="cmnd/galoped_gda_015/HSBColor"]
+		Type number : galopedset1 [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"GalopedSet1\".*)∩JSONPATH:$.GalopedSet1", commandTopic="cmnd/galoped_gda_015/GalopedSet1", unit="C°"]
+		Type number : galopedset2 [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"GalopedSet2\".*)∩JSONPATH:$.GalopedSet2", commandTopic="cmnd/galoped_gda_015/GalopedSet2", unit="%"]
 }
 // Beacon WZ (wz_beacon)
 // PWS room v3 (beacon) / https://petro.ws/

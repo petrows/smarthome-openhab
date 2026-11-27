@@ -758,7 +758,7 @@ devices:
 # Galoped devices
 
   - name: GDA-015 Bambu P2S
-    id: galoped_65AA60
+    id: galoped_gda_015
     type: GALOPED_3D_TP
     channels:
       # Backlight:
