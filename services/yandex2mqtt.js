@@ -43,7 +43,7 @@ module.exports = {
         // Разрешённые skill_id, пусто - любые
         skillIds: ['015c5c67-b09a-492c-9c87-c6fc8c5ed486'],
         // Ответы Алисы
-        replySent: 'Отправила.',
+        replySent: 'Отправлено.',
         replySending: 'Отправляю.',      // Telegram не ответил за sendWaitMs
         replyFailed: 'Не получилось отправить сообщение.',
         replyAsk: 'Что передать?',       // навык запущен без фразы
@@ -55,6 +55,9 @@ module.exports = {
             '438D92AA45A364866D923891841356C096251B266EB820F3AF0A3180F59BBB63': 'Кухня',
             'EAA551CF708DE63DCAFAFBA13DBE3F438F59CCC844379C9E4405635A3A5D781B': 'Кабинет',
             '0B4058DDB3F6E691075AC4126D91918BF0235CC358D42E6C93A6A8FAD9216135': 'Спальня',
+            'E462B09C8A9154B4C5BD86ABAC2217686CA5130B8BD5D8FB1DA67CD8B88E1830': 'Кинозал',
+            'B02340A8DBD8D913D93343ACCF9434E733DE71EA2E7EFBA095F09F37803ECF05': 'Ванная',
+            'F8384C0824407D2069DE6F3B68ACB615304EAA3906FE14FF7E3B7483581FF0B8': 'Гостиная',
         }
     },
 
