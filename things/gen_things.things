@@ -1068,12 +1068,12 @@ Thing mqtt:topic:openhab:sz_ac_clima_power "SZ AC Clima power" (mqtt:broker:open
 }
 // SZ TV power (0x8c8b48fffe0ef9ed)
 // TRETAKT smart plug (E22x4) / https://www.zigbee2mqtt.io/devices/E22x4.html
-Thing mqtt:topic:openhab:sz_tv_power "SZ TV power" (mqtt:broker:openhab) {
-	Channels:
-		Type switch : state [stateTopic="z2m-ikea/sz_tv_power", commandTopic="z2m-ikea/sz_tv_power/set", transformationPattern="JSONPATH:$.state", transformationPatternOut="JS:codegen-cmd-value.js?f=state&t=0&exp=0"]
-		Type number : link [stateTopic="z2m-ikea/sz_tv_power", transformationPattern="REGEX:(.*\"linkquality\".*)∩JSONPATH:$.linkquality"]
-		Type switch : ota [stateTopic="z2m-ikea/sz_tv_power", transformationPattern="REGEX:(.*\"update_available\".*)∩JSONPATH:$.update_available", on="true", off="false"]
-}
+// Thing mqtt:topic:openhab:sz_tv_power "SZ TV power" (mqtt:broker:openhab) {
+// 	Channels:
+// 		Type switch : state [stateTopic="z2m-ikea/sz_tv_power1111", commandTopic="z2m-ikea/sz_tv_power1111/set", transformationPattern="JSONPATH:$.state", transformationPatternOut="JS:codegen-cmd-value.js?f=state&t=0&exp=0"]
+// 		Type number : link [stateTopic="z2m-ikea/sz_tv_power", transformationPattern="REGEX:(.*\"linkquality\".*)∩JSONPATH:$.linkquality"]
+// 		Type switch : ota [stateTopic="z2m-ikea/sz_tv_power", transformationPattern="REGEX:(.*\"update_available\".*)∩JSONPATH:$.update_available", on="true", off="false"]
+// }
 // KU Light Button (Spuele) (0x680ae2fffeaf18d4)
 // IKEA TRADFRI remote control (E1524/E1810) / https://www.zigbee2mqtt.io/devices/E1524_E1810.html
 Thing mqtt:topic:openhab:ku_light_switch_spule "KU Light Button (Spuele)" (mqtt:broker:openhab) {
