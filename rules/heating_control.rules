@@ -122,7 +122,7 @@ end
 
 rule "Heating DAY"
 when
-	Time cron "0 00 10 ? * *"
+	Time cron "0 00 7 ? * *"
 then
 	logWarn("heating", "Set DAY")
 
