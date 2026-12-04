@@ -34,3 +34,11 @@ DateTime tst_matter_ikea_climate_2_activity "TST Timmerlotte 2 activity [JS(code
 Number tst_matter_door_3_battery_level "TST MYGGBETT 3 bat [%d %%]" <battery> (g_all_battery) {channel="matter:node:main:3:0#powersource-batchargelevel"}
 Number:Dimensionless tst_matter_door_3_battery_remain "TST MYGGBETT 3 bat remain [%d %%]" <battery> {channel="matter:node:main:3:0#powersource-batpercentremaining"}
 Contact tst_matter_door_3_contact "TST MYGGBETT 3 contact [%s]" <door> {channel="matter:node:main:3:1#contact-statevalue"}
+
+// ID:1004 Ikea Thermostat
+// MT:CUO00OS-0341RX5Z-00
+
+Number:Temperature tst_matter_thermostat_1_local_temperature "TST Thermostat 1 temperature local" <temperature> {channel="matter:node:main:1004:1#thermostat-localtemperature"}
+Number:Temperature tst_matter_thermostat_1_heating_setpoint "TST Thermostat 1 heating setpoint" <temperature> {channel="matter:node:main:1004:1#thermostat-occupiedheating"}
+Number tst_matter_thermostat_1_battery_level "TST Thermostat 1 bat [%d %%]" <battery> (g_all_battery) {channel="matter:node:main:1004:0#powersource-batchargelevel"}
+Number:Dimensionless tst_matter_thermostat_1_battery_remain "TST Thermostat 1 bat remain [%d %%]" <battery> {channel="matter:node:main:1004:0#powersource-batpercentremaining"}
