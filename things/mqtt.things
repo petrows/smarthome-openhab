@@ -117,3 +117,10 @@ Thing mqtt:topic:openhab:p2s (mqtt:broker:openhab) {
 // 		Type number : dewpoint [stateTopic="tele/galoped_660EB4/SENSOR", transformationPattern="JSONPATH:$.AHT2X.DewPoint", unit="C°"]
 // 		Type number : pressure [stateTopic="tele/galoped_660EB4/SENSOR", transformationPattern="JSONPATH:$.BMP280.Pressure", unit="hPa"]
 // }
+
+// Claude usage
+Thing mqtt:topic:openhab:claude_petro "Claude usage" (mqtt:broker:pws-ext) {
+    Type number : session_5h_used [stateTopic="claude/usage/session_5h/used_pct", unit="%"]
+    Type number : session_week_used [stateTopic="claude/usage/week_all/used_pct", unit="%"]
+}
+

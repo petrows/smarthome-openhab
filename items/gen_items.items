@@ -432,6 +432,16 @@ Number:Dimensionless gda015_progress "Bambu P2S progress [%d %%]" <pressure> {ch
 Number:Dimensionless galoped_gda_015_rssi "GDA-015 Bambu P2S RSSI [%.0f]" <network> (g_all_rssi) {channel="mqtt:topic:openhab:galoped_gda_015:rssi"}
 String galoped_gda_015_bssid "GDA-015 Bambu P2S BSSID [%s]" <network> (g_all_bssid) {channel="mqtt:topic:openhab:galoped_gda_015:bssid"}
 DateTime galoped_gda_015_activity "GDA-015 Bambu P2S activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:galoped_gda_015:activity"}
+// GDS-002 AI Progress (galoped_gds_002)
+// Petro.ws Galoped analog display (AI) / https://github.com/petrows/smarthome-galoped-dekad/
+Switch gds002_bkl_sw "AI Progress BKL" <light> (g_all_sw) {channel="mqtt:topic:openhab:galoped_gds_002:power"}
+Dimmer gds002_bkl_dim "AI Progress BKL dim" <light> (g_all_dim) {channel="mqtt:topic:openhab:galoped_gds_002:dimmer"}
+Color gds002_bkl_color "AI Progress BKL color" <light> (g_all_color) {channel="mqtt:topic:openhab:galoped_gds_002:hsbcolor"}
+Number:Dimensionless gds002_progress_w "AI Progress Week [%d %%]" <pressure> {channel="mqtt:topic:openhab:galoped_gds_002:galopedset1"}
+Number:Dimensionless gds002_progress_s "AI Progress Session [%d %%]" <pressure> {channel="mqtt:topic:openhab:galoped_gds_002:galopedset2"}
+Number:Dimensionless galoped_gds_002_rssi "GDS-002 AI Progress RSSI [%.0f]" <network> (g_all_rssi) {channel="mqtt:topic:openhab:galoped_gds_002:rssi"}
+String galoped_gds_002_bssid "GDS-002 AI Progress BSSID [%s]" <network> (g_all_bssid) {channel="mqtt:topic:openhab:galoped_gds_002:bssid"}
+DateTime galoped_gds_002_activity "GDS-002 AI Progress activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:galoped_gds_002:activity"}
 // Beacon WZ (wz_beacon)
 // PWS room v3 (beacon) / https://petro.ws/
 Number:Temperature wz_beacon_chip_temperature "Beacon WZ chip [%.0f %unit%]" <temperature> (g_all_chip_temperature) {channel="mqtt:topic:openhab:wz_beacon:chip_temperature"}

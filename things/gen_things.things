@@ -617,6 +617,22 @@ Thing mqtt:topic:openhab:galoped_gda_015 "GDA-015 Bambu P2S" (mqtt:broker:openha
 		Type number : galopedset1 [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"GalopedSet1\".*)∩JSONPATH:$.GalopedSet1", commandTopic="cmnd/galoped_gda_015/GalopedSet1", unit="C°"]
 		Type number : galopedset2 [stateTopic="stat/galoped_gda_015/RESULT", transformationPattern="REGEX:(.*\"GalopedSet2\".*)∩JSONPATH:$.GalopedSet2", commandTopic="cmnd/galoped_gda_015/GalopedSet2", unit="%"]
 }
+// GDS-002 AI Progress (galoped_gds_002)
+// Petro.ws Galoped analog display (AI) / https://github.com/petrows/smarthome-galoped-dekad/
+Thing mqtt:topic:openhab:galoped_gds_002 "GDS-002 AI Progress" (mqtt:broker:openhab) {
+	Channels:
+		Type number : rssi [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+		Type string : bssid [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
+		Type number : la [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+		Type datetime : activity [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JS:codegen-activity.js"]
+		Type switch : power [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"POWER\".*)∩JSONPATH:$.POWER", commandTopic="cmnd/galoped_gds_002/POWER", on="ON", off="OFF"]
+		Type dimmer : dimmer [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"Dimmer\".*)∩JSONPATH:$.Dimmer", commandTopic="cmnd/galoped_gds_002/Dimmer", min="1", max="100"]
+		Type dimmer : white [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"White\".*)∩JSONPATH:$.White", commandTopic="cmnd/galoped_gds_002/White", min="1", max="100"]
+		Type dimmer : ct [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"CT\".*)∩JSONPATH:$.CT", commandTopic="cmnd/galoped_gds_002/CT", min="150", max="500"]
+		Type color : hsbcolor [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"HSBColor\".*)∩JSONPATH:$.HSBColor", commandTopic="cmnd/galoped_gds_002/HSBColor"]
+		Type number : galopedset1 [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"GalopedSet1\".*)∩JSONPATH:$.GalopedSet1", commandTopic="cmnd/galoped_gds_002/GalopedSet1", unit="%"]
+		Type number : galopedset2 [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"GalopedSet2\".*)∩JSONPATH:$.GalopedSet2", commandTopic="cmnd/galoped_gds_002/GalopedSet2", unit="%"]
+}
 // Beacon WZ (wz_beacon)
 // PWS room v3 (beacon) / https://petro.ws/
 Thing mqtt:topic:openhab:wz_beacon "Beacon WZ" (mqtt:broker:openhab) {

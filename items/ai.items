@@ -1,0 +1,2 @@
+Number:Dimensionless claude_session_5h_used "Claude 5h used [%d %%]" <time> {unit="%", channel="mqtt:topic:openhab:claude_petro:session_5h_used"}
+Number:Dimensionless claude_session_week_used "Claude Week used [%d %%]" <time> {unit="%", channel="mqtt:topic:openhab:claude_petro:session_week_used"}

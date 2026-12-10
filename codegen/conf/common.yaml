@@ -779,6 +779,28 @@ devices:
         id: gda015_progress
         name: Bambu P2S progress
 
+  - name: GDS-002 AI Progress
+    id: galoped_gds_002
+    type: GALOPED_AI
+    channels:
+      # Backlight:
+      POWER:
+        id: gds002_bkl_sw
+        name: AI Progress BKL
+      Dimmer:
+        id: gds002_bkl_dim
+        name: AI Progress BKL dim
+      HSBColor:
+        id: gds002_bkl_color
+        name: AI Progress BKL color
+      # Gauges:
+      GalopedSet1:
+        id: gds002_progress_w
+        name: AI Progress Week
+      GalopedSet2:
+        id: gds002_progress_s
+        name: AI Progress Session
+
 # Cat BLE sensors
   - name: Beacon WZ
     id: wz_beacon

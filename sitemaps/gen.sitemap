@@ -517,6 +517,18 @@ Text item=galoped_gda_015_rssi
 Text item=galoped_gda_015_bssid
 Text item=galoped_gda_015_activity
 }
+Frame label="GDS-002 AI Progress (galoped_gds_002)" {
+// GDS-002 AI Progress (galoped_gds_002)
+// Petro.ws Galoped analog display (AI) / https://github.com/petrows/smarthome-galoped-dekad/
+Switch item=gds002_bkl_sw
+Slider item=gds002_bkl_dim
+Colorpicker item=gds002_bkl_color
+Text item=gds002_progress_w
+Text item=gds002_progress_s
+Text item=galoped_gds_002_rssi
+Text item=galoped_gds_002_bssid
+Text item=galoped_gds_002_activity
+}
 Frame label="Beacon WZ (wz_beacon)" {
 // Beacon WZ (wz_beacon)
 // PWS room v3 (beacon) / https://petro.ws/
