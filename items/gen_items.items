@@ -85,15 +85,16 @@ Number:Dimensionless ks_window_2_link "KS Window 2 LINK [%d]" <linkz> (g_all_lin
 DateTime ks_window_2_activity "KS Window 2 activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:ks_window_2:activity"}
 Contact ks_window_2_contact "KS Window 2 [%s]" <door> (g_all_contact,ks_windows_contact) {channel="mqtt:topic:openhab:ks_window_2:contact"}
 Number:Dimensionless ks_window_2_battery "KS Window 2  BAT [%d %%]" <battery> (g_all_battery) {channel="mqtt:topic:openhab:ks_window_2:battery"}
-// WZ Climate (0xa4c1386a03a53708)
-// TuYa Temperature & humidity sensor / https://www.zigbee2mqtt.io/devices/TS0201.html
-Switch wz_climate_lowbatt "WZ Climate BAT [MAP(codegen-lowbat.map):%s]" <lowbattery> (g_all_lowbattery) {channel="mqtt:topic:openhab:wz_climate:battery_low"}
-Switch wz_climate_ota "WZ Climate OTA [%s]" <fire> (g_all_ota) {channel="mqtt:topic:openhab:wz_climate:ota"}
-Number:Dimensionless wz_climate_link "WZ Climate LINK [%d]" <linkz> (g_all_link) {channel="mqtt:topic:openhab:wz_climate:link"}
-DateTime wz_climate_activity "WZ Climate activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:wz_climate:activity"}
+// WZ Climate (wz_climate)
+// PWS room v3 (Climate) / https://petro.ws/
+Number:Temperature wz_climate_chip_temperature "WZ Climate chip [%.0f %unit%]" <temperature> (g_all_chip_temperature) {channel="mqtt:topic:openhab:wz_climate:chip_temperature"}
 Number:Temperature wz_climate_temperature "WZ Climate temp [%.0f %unit%]" <temperature> (g_all_temperature,wz_hz_temperature_sensor) {channel="mqtt:topic:openhab:wz_climate:temperature"}
 Number:Dimensionless wz_climate_humidity "WZ Climate humidity  [%.0f %%]" <humidity> (g_all_humidity) {channel="mqtt:topic:openhab:wz_climate:humidity"}
-Number:Dimensionless wz_climate_battery "WZ Climate  BAT [%d %%]" <battery> (g_all_battery) {channel="mqtt:topic:openhab:wz_climate:battery"}
+Number:Temperature wz_climate_dewpoint "WZ Climate dewpoint [%.0f %unit%]" <temperature> (g_all_dewpoint) {channel="mqtt:topic:openhab:wz_climate:dewpoint"}
+Number:Pressure wz_climate_pressure "WZ Climate pressure  [%.0f %unit%]" <pressure> (g_all_pressure) {channel="mqtt:topic:openhab:wz_climate:pressure"}
+Number:Dimensionless wz_climate_rssi "WZ Climate RSSI [%.0f]" <network> (g_all_rssi) {channel="mqtt:topic:openhab:wz_climate:rssi"}
+String wz_climate_bssid "WZ Climate BSSID [%s]" <network> (g_all_bssid) {channel="mqtt:topic:openhab:wz_climate:bssid"}
+DateTime wz_climate_activity "WZ Climate activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:wz_climate:activity"}
 // WZ Main (0x588e81fffefe9a05)
 // Livarno Home Lux ceiling light (14147206L) / https://www.zigbee2mqtt.io/devices/14147206L.html#lidl-14147206l
 Dimmer wz_up_light_dim "WZ Main DIM [%d %%]" <light> (g_all_dim,wz_light_dim) {channel="mqtt:topic:openhab:wz_up_light:dim"}
@@ -442,12 +443,6 @@ Number:Dimensionless gds002_progress_s "AI Progress Session [%d %%]" <pressure> 
 Number:Dimensionless galoped_gds_002_rssi "GDS-002 AI Progress RSSI [%.0f]" <network> (g_all_rssi) {channel="mqtt:topic:openhab:galoped_gds_002:rssi"}
 String galoped_gds_002_bssid "GDS-002 AI Progress BSSID [%s]" <network> (g_all_bssid) {channel="mqtt:topic:openhab:galoped_gds_002:bssid"}
 DateTime galoped_gds_002_activity "GDS-002 AI Progress activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:galoped_gds_002:activity"}
-// Beacon WZ (wz_beacon)
-// PWS room v3 (beacon) / https://petro.ws/
-Number:Temperature wz_beacon_chip_temperature "Beacon WZ chip [%.0f %unit%]" <temperature> (g_all_chip_temperature) {channel="mqtt:topic:openhab:wz_beacon:chip_temperature"}
-Number:Dimensionless wz_beacon_rssi "Beacon WZ RSSI [%.0f]" <network> (g_all_rssi) {channel="mqtt:topic:openhab:wz_beacon:rssi"}
-String wz_beacon_bssid "Beacon WZ BSSID [%s]" <network> (g_all_bssid) {channel="mqtt:topic:openhab:wz_beacon:bssid"}
-DateTime wz_beacon_activity "Beacon WZ activity [JS(codegen-display-activity.js):%s]" <time> (g_all_activity) {channel="mqtt:topic:openhab:wz_beacon:activity"}
 // Beacon KU (ku_beacon)
 // PWS room v3 (beacon) / https://petro.ws/
 Number:Temperature ku_beacon_chip_temperature "Beacon KU chip [%.0f %unit%]" <temperature> (g_all_chip_temperature) {channel="mqtt:topic:openhab:ku_beacon:chip_temperature"}

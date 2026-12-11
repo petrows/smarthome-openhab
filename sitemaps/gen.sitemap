@@ -100,16 +100,17 @@ Text item=ks_window_2_activity
 Text item=ks_window_2_contact
 Text item=ks_window_2_battery
 }
-Frame label="WZ Climate (0xa4c1386a03a53708)" {
-// WZ Climate (0xa4c1386a03a53708)
-// TuYa Temperature & humidity sensor / https://www.zigbee2mqtt.io/devices/TS0201.html
-Text item=wz_climate_lowbatt
-Text item=wz_climate_ota
-Text item=wz_climate_link
-Text item=wz_climate_activity
+Frame label="WZ Climate (wz_climate)" {
+// WZ Climate (wz_climate)
+// PWS room v3 (Climate) / https://petro.ws/
+Text item=wz_climate_chip_temperature
 Text item=wz_climate_temperature
 Text item=wz_climate_humidity
-Text item=wz_climate_battery
+Text item=wz_climate_dewpoint
+Text item=wz_climate_pressure
+Text item=wz_climate_rssi
+Text item=wz_climate_bssid
+Text item=wz_climate_activity
 }
 Frame label="WZ Main (0x588e81fffefe9a05)" {
 // WZ Main (0x588e81fffefe9a05)
@@ -528,14 +529,6 @@ Text item=gds002_progress_s
 Text item=galoped_gds_002_rssi
 Text item=galoped_gds_002_bssid
 Text item=galoped_gds_002_activity
-}
-Frame label="Beacon WZ (wz_beacon)" {
-// Beacon WZ (wz_beacon)
-// PWS room v3 (beacon) / https://petro.ws/
-Text item=wz_beacon_chip_temperature
-Text item=wz_beacon_rssi
-Text item=wz_beacon_bssid
-Text item=wz_beacon_activity
 }
 Frame label="Beacon KU (ku_beacon)" {
 // Beacon KU (ku_beacon)

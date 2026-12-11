@@ -156,8 +156,7 @@ devices:
 
   - name: WZ Climate
     id: wz_climate
-    zigbee_id: '0xa4c1386a03a53708'
-    type: TUYA_TEMPERATURE_SENSOR_TS0201
+    type: TASMOTA_PWS_ROOM_SENSOR_V3_TEMP
     y2m:
       name: Климат
       room: LIVING
@@ -802,9 +801,9 @@ devices:
         name: AI Progress Session
 
 # Cat BLE sensors
-  - name: Beacon WZ
-    id: wz_beacon
-    type: TASMOTA_PWS_ROOM_SENSOR_V3_BEACON
+  # - name: Beacon WZ
+  #   id: wz_beacon
+  #   type: TASMOTA_PWS_ROOM_SENSOR_V3_BEACON
 
   - name: Beacon KU
     id: ku_beacon

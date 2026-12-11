@@ -22,7 +22,7 @@ for instance_file in /srv/openhab-data/conf/codegen/devices/*.yaml; do
     cp "$instance_file" "$z2m_root/devices.yaml"
 
     echo "Restarting zigbee2mqtt for $instance_name"
-    docker restart Openhab-zigbee2mqtt-$instance_name
+    docker restart z2m-$instance_name-h
 done
 
-docker restart Openhab-yandex2mqtt
+docker restart yandex2mqtt-h

@@ -120,18 +120,24 @@ Thing mqtt:topic:openhab:ks_window_2 "KS Window 2" (mqtt:broker:openhab) {
 		Type switch : ota [stateTopic="z2m-common/ks_window_2", transformationPattern="REGEX:(.*\"update_available\".*)∩JSONPATH:$.update_available", on="true", off="false"]
 		Type datetime : activity [stateTopic="z2m-common/ks_window_2", transformationPattern="JS:codegen-activity.js"]
 }
-// WZ Climate (0xa4c1386a03a53708)
-// TuYa Temperature & humidity sensor / https://www.zigbee2mqtt.io/devices/TS0201.html
+// WZ Climate (wz_climate)
+// PWS room v3 (Climate) / https://petro.ws/
 Thing mqtt:topic:openhab:wz_climate "WZ Climate" (mqtt:broker:openhab) {
 	Channels:
-		Type number : temperature [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"temperature\".*)∩JSONPATH:$.temperature", unit="C°"]
-		Type number : humidity [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"humidity\".*)∩JSONPATH:$.humidity", unit="%"]
-		Type number : battery [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"battery\".*)∩JSONPATH:$.battery", unit="%"]
-		Type datetime : activity [stateTopic="z2m-common/wz_climate", transformationPattern="JS:codegen-activity.js"]
-		Type switch : battery_low [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"battery\".*)∩JS:codegen-lowbat.js"]
-		Type number : link [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"linkquality\".*)∩JSONPATH:$.linkquality"]
-		Type switch : ota [stateTopic="z2m-common/wz_climate", transformationPattern="REGEX:(.*\"update_available\".*)∩JSONPATH:$.update_available", on="true", off="false"]
-		Type datetime : activity [stateTopic="z2m-common/wz_climate", transformationPattern="JS:codegen-activity.js"]
+		Type number : rssi [stateTopic="tele/wz_climate/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+		Type string : bssid [stateTopic="tele/wz_climate/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
+		Type number : la [stateTopic="tele/wz_climate/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
+		Type datetime : activity [stateTopic="tele/wz_climate/STATE", transformationPattern="JS:codegen-activity.js"]
+		Type switch : power [stateTopic="stat/wz_climate/RESULT", transformationPattern="REGEX:(.*\"POWER\".*)∩JSONPATH:$.POWER", commandTopic="cmnd/wz_climate/POWER", on="ON", off="OFF"]
+		Type dimmer : dimmer [stateTopic="stat/wz_climate/RESULT", transformationPattern="REGEX:(.*\"Dimmer\".*)∩JSONPATH:$.Dimmer", commandTopic="cmnd/wz_climate/Dimmer", min="1", max="100"]
+		Type dimmer : white [stateTopic="stat/wz_climate/RESULT", transformationPattern="REGEX:(.*\"White\".*)∩JSONPATH:$.White", commandTopic="cmnd/wz_climate/White", min="1", max="100"]
+		Type dimmer : ct [stateTopic="stat/wz_climate/RESULT", transformationPattern="REGEX:(.*\"CT\".*)∩JSONPATH:$.CT", commandTopic="cmnd/wz_climate/CT", min="150", max="500"]
+		Type color : hsbcolor [stateTopic="stat/wz_climate/RESULT", transformationPattern="REGEX:(.*\"HSBColor\".*)∩JSONPATH:$.HSBColor", commandTopic="cmnd/wz_climate/HSBColor"]
+		Type number : chip_temperature [stateTopic="tele/wz_climate/SENSOR", transformationPattern="JSONPATH:$.ESP32.Temperature", unit="C°"]
+		Type number : temperature [stateTopic="tele/wz_climate/SENSOR", transformationPattern="JSONPATH:$.AHT2X.Temperature", unit="C°"]
+		Type number : humidity [stateTopic="tele/wz_climate/SENSOR", transformationPattern="JSONPATH:$.AHT2X.Humidity", unit="%"]
+		Type number : dewpoint [stateTopic="tele/wz_climate/SENSOR", transformationPattern="JSONPATH:$.AHT2X.DewPoint", unit="C°"]
+		Type number : pressure [stateTopic="tele/wz_climate/SENSOR", transformationPattern="JSONPATH:$.BMP280.Pressure", unit="hPa"]
 }
 // WZ Main (0x588e81fffefe9a05)
 // Livarno Home Lux ceiling light (14147206L) / https://www.zigbee2mqtt.io/devices/14147206L.html#lidl-14147206l
@@ -632,16 +638,6 @@ Thing mqtt:topic:openhab:galoped_gds_002 "GDS-002 AI Progress" (mqtt:broker:open
 		Type color : hsbcolor [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"HSBColor\".*)∩JSONPATH:$.HSBColor", commandTopic="cmnd/galoped_gds_002/HSBColor"]
 		Type number : galopedset1 [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"GalopedSet1\".*)∩JSONPATH:$.GalopedSet1", commandTopic="cmnd/galoped_gds_002/GalopedSet1", unit="%"]
 		Type number : galopedset2 [stateTopic="stat/galoped_gds_002/RESULT", transformationPattern="REGEX:(.*\"GalopedSet2\".*)∩JSONPATH:$.GalopedSet2", commandTopic="cmnd/galoped_gds_002/GalopedSet2", unit="%"]
-}
-// Beacon WZ (wz_beacon)
-// PWS room v3 (beacon) / https://petro.ws/
-Thing mqtt:topic:openhab:wz_beacon "Beacon WZ" (mqtt:broker:openhab) {
-	Channels:
-		Type number : rssi [stateTopic="tele/wz_beacon/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
-		Type string : bssid [stateTopic="tele/wz_beacon/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
-		Type number : la [stateTopic="tele/wz_beacon/STATE", transformationPattern="JSONPATH:$.LoadAvg"]
-		Type datetime : activity [stateTopic="tele/wz_beacon/STATE", transformationPattern="JS:codegen-activity.js"]
-		Type number : chip_temperature [stateTopic="tele/wz_beacon/SENSOR", transformationPattern="JSONPATH:$.ESP32.Temperature", unit="C°"]
 }
 // Beacon KU (ku_beacon)
 // PWS room v3 (beacon) / https://petro.ws/

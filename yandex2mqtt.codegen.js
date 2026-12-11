@@ -69,6 +69,7 @@ SensorClimate({
     id: 'wz_climate',
     name: 'Климат',
     room: ROOMS.LIVING,
+    pressure: true,
 }),
 Light(LIGHT.CT, {
     id: 'wz_up_light',
