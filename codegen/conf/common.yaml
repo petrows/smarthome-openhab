@@ -282,8 +282,7 @@ devices:
 
   - name: KU Climate
     id: ku_climate
-    zigbee_id: '0xa4c138f5460e22dd'
-    type: TUYA_TEMPERATURE_SENSOR_TS0201
+    type: TASMOTA_PWS_ROOM_SENSOR_V3_TEMP
     y2m:
       name: Климат
       room: KITCHEN
@@ -805,9 +804,9 @@ devices:
   #   id: wz_beacon
   #   type: TASMOTA_PWS_ROOM_SENSOR_V3_BEACON
 
-  - name: Beacon KU
-    id: ku_beacon
-    type: TASMOTA_PWS_ROOM_SENSOR_V3_BEACON
+  # - name: Beacon KU
+  #   id: ku_beacon
+  #   type: TASMOTA_PWS_ROOM_SENSOR_V3_BEACON
 
   # - name: Beacon KG
   #   id: kg_beacon

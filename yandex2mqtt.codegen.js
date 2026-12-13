@@ -103,6 +103,7 @@ SensorClimate({
     id: 'ku_climate',
     name: 'Климат',
     room: ROOMS.KITCHEN,
+    pressure: true,
 }),
 Light(LIGHT.SW, {
     id: 'ku_light_switch_haupt',
