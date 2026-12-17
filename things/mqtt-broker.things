@@ -3,5 +3,5 @@ Bridge mqtt:broker:openhab "openhab" [ host="${ENV:SS_MQ_HOST}", secure=false, u
         Type publishTrigger : eventbus [ stateTopic="eventbus/set/+/+", separator="#" ]
 }
 
-Bridge mqtt:broker:pws-ext "pws-ext" [ host="${ENV:SS_MQ_EXT_HOST}", secure=true, username="${ENV:SS_MQ_EXT_USER}", password="${ENV:SS_MQ_EXT_PASS}", clientID="openhab" ]
+Bridge mqtt:broker:pws-ext "pws-ext" [ host="${ENV:SS_MQ_EXT_HOST}", secure=true, certificatepin=false, publickeypin=true, username="${ENV:SS_MQ_EXT_USER}", password="${ENV:SS_MQ_EXT_PASS}", clientID="openhab" ]
 

@@ -780,6 +780,7 @@ devices:
   - name: GDS-002 AI Progress
     id: galoped_gds_002
     type: GALOPED_AI
+    mqtt_broker_id: pws-ext
     channels:
       # Backlight:
       POWER:

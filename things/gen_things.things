@@ -631,7 +631,7 @@ Thing mqtt:topic:openhab:galoped_gda_015 "GDA-015 Bambu P2S" (mqtt:broker:openha
 }
 // GDS-002 AI Progress (galoped_gds_002)
 // Petro.ws Galoped analog display (AI) / https://github.com/petrows/smarthome-galoped-dekad/
-Thing mqtt:topic:openhab:galoped_gds_002 "GDS-002 AI Progress" (mqtt:broker:openhab) {
+Thing mqtt:topic:pws-ext:galoped_gds_002 "GDS-002 AI Progress" (mqtt:broker:pws-ext) {
 	Channels:
 		Type number : rssi [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
 		Type string : bssid [stateTopic="tele/galoped_gds_002/STATE", transformationPattern="JSONPATH:$.Wifi.BSSId"]
